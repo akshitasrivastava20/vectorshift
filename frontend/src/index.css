@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simple, clean stylesheet for VectorShift UI */
+
+:root{
+  --bg: #0b1220; /* dark background */
+  --panel: #0f1724; /* panel */
+  --muted: #94a3b8;
+  --accent: #60a5fa; /* blue-400 */
+  --border: rgba(255,255,255,0.04);
+  --radius: 10px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-slate-900 text-slate-100 font-sans;
+}
+
+/* Toolbar overrides */
+.toolbar { background: rgba(15,23,36,0.6); border-radius: var(--radius); padding: 12px; border: 1px solid var(--border); }
+.toolbar-items { display:flex; gap:10px; flex-wrap:wrap }
+
+/* Draggable node fallback styling (kept for non-tailwind consumers) */
+.draggable-node { min-width: 90px; height:48px; display:flex; align-items:center; justify-content:center; flex-direction:column; border-radius:8px; padding:6px 10px; }
+.draggable-node .label { font-weight:600 }
+.draggable-node .type { font-size:11px; color: var(--muted) }
+
+/* Node card styling for React Flow nodes (lightly adjusted for dark) */
+.node-card {
+  position: relative;
+  box-sizing: border-box;
+  width: auto;           /* allow nodes to size based on content or inline style */
+  min-width: 160px;
+  max-width: 620px;
+  min-height: 60px;
+  background: rgba(255,255,255,0.02);
+  border-radius:10px;
+  padding:12px 20px;     /* extra left/right so handles don't overlap */
+  border:1px solid var(--border);
+  color: #e6eef6;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition: box-shadow .12s ease, transform .08s ease;
+}
+.node-card:hover{ box-shadow: 0 8px 24px rgba(2,6,23,0.5); transform: translateY(-2px); }
+
+.node-title{ font-weight:700; margin-bottom:4px; font-size:14px; display:flex; align-items:center; justify-content:space-between }
+
+.node-body{ display:block; }
+
+/* Make textarea and inputs clearer and avoid overlap with handles */
+.node-textarea{ width:100%; padding:8px; border-radius:6px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:#e6eef6; min-height:28px; box-sizing:border-box; white-space:pre-wrap; word-break:break-word; transition: height .08s ease }
+.node-field input, .node-field select, .node-field textarea{ background: rgba(255,255,255,0.02); border:1px solid var(--border); color: #e6eef6; padding:6px 8px; border-radius:6px }
+
+/* node content area and inputs */
+.node-content{ display:flex; flex-direction:column; gap:8px }
+.node-fields{ display:flex; flex-direction:column; gap:6px }
+.node-field{ display:flex; align-items:center; gap:8px }
+.node-field-label{ min-width:70px; color:var(--muted); font-size:12px }
+.node-input{ background: rgba(255,255,255,0.02); border:1px solid var(--border); color:#e6eef6; padding:6px 8px; border-radius:6px; min-width:100px }
+
+/* Make handles easier to connect: larger actual element, clear offsets, pointer events enabled */
+.react-flow__handle{
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  z-index: 30;
+  background: var(--accent) !important;
+  border: 2px solid rgba(255,255,255,0.08) !important;
+  pointer-events: auto;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.react-flow__handle:hover{ transform: translateY(-50%) scale(1.08); box-shadow: 0 6px 18px rgba(0,0,0,0.55) }
+
+/* remove previous pseudo-element based hit area since it doesn't reliably capture pointer events */
+.react-flow__handle::after{ display: none !important }
+
+/* left/right offsets so handles sit just outside node */
+.react-flow__handle-left{ left: -12px !important }
+.react-flow__handle-right{ right: -12px !important }
+
+/* ensure handles appear above node content */
+.react-flow__node { z-index: 20 }
+
+/* Fit text inside node better: allow wrapping and don't force huge width */
+.node-card .node-title + .node-body, .node-card .node-body{ word-break: break-word }
+
+/* small responsive tweak: reduce paddings and font sizes */
+@media (max-width: 640px){
+  .node-card{ min-width: 140px; padding:10px }
+  .node-title{ font-size:13px }
+}
+
+/* Improve toolbar tile spacing and clickable affordance */
+.toolbar-items .draggable-node{ cursor:pointer; padding:10px 12px; border-radius:8px; background: rgba(255,255,255,0.03); }
+.toolbar-items .draggable-node:hover{ transform:translateY(-2px); box-shadow: 0 6px 18px rgba(2,6,23,0.45) }
+
+/* make sure textarea inside React Flow doesn't get hidden by selection rectangle */
+.react-flow__pane{ overflow: visible }
+
+/* Button */
+.button { background: var(--accent); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
